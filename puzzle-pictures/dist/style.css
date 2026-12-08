@@ -2,7 +2,7 @@
 
 :root{--accent:#BE2C55;--ink:#2A0C1B;--muted:rgb(42 12 27 / 76%);--wash:rgb(42 12 27 / 6%);--line:rgb(42 12 27 / 20%);--paper:#FFFFFF;font-family:'DM Sans',sans-serif;color:var(--ink);background:var(--paper);font-synthesis:none}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:32px}
+html{scroll-behavior:smooth;scroll-padding-top:115px}
 body{margin:0}
 button,a,summary{-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -14,7 +14,7 @@ h1,h2{font-family:Manrope,sans-serif;font-weight:650;letter-spacing:-.065em;line
 ::selection{background:var(--accent);color:var(--paper)}
 .skip-link{position:absolute;top:10px;left:10px;z-index:10;background:var(--paper);padding:12px;transform:translateY(-150%)}
 .skip-link:focus{transform:none}
-.header{height:110px;max-width:1600px;margin:auto;padding:0 5%;display:flex;align-items:center;justify-content:space-between;gap:25px;position:relative;z-index:5}
+.header{height:88px;margin:auto;padding:0 max(5%,calc((100vw - 1440px)/2));display:flex;align-items:center;justify-content:space-between;gap:25px;position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;color:var(--accent);position:relative}
 .brand svg{width:43px;height:43px;fill:currentColor}
 .brand>span{font-family:Manrope,sans-serif;font-size:23px;line-height:.92;letter-spacing:-1.2px;font-weight:800}
@@ -23,7 +23,10 @@ nav{display:flex;align-items:center;gap:38px;font-size:14px}
 nav>a{padding:12px 0;position:relative}
 nav>a:after{content:'';height:1px;position:absolute;left:0;right:100%;bottom:5px;background:var(--accent);transition:right .2s}
 nav>a:hover:after{right:0}
-.contact-link{display:flex;gap:16px;align-items:center;font-size:14px;font-weight:600;border-bottom:1px solid var(--ink);padding:11px 0}
+nav>a[aria-current="location"]{color:var(--accent)}
+nav>a[aria-current="location"]:after{right:0}
+.contact-link{display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;padding:13px 20px;background:var(--accent);color:var(--paper);border-radius:3px}
+.contact-link:hover{background:var(--ink)}
 .contact-link svg{width:19px;fill:none;stroke:currentColor;stroke-width:1.5}
 .menu-toggle,.mobile-contact{display:none}
 .hero{display:grid;grid-template-columns:1fr 1.15fr;max-width:1600px;margin:0 auto;min-height:580px;padding:10px 5% 45px;gap:3.6%}

@@ -32,6 +32,31 @@ document.addEventListener('click', event => {
   if (!event.target.closest('.header')) closeMenu();
 });
 
+const sectionLinks = [...nav.querySelectorAll('a'), document.querySelector('.contact-link')];
+const sections = [...new Set(sectionLinks.map(link => document.querySelector(link.hash)))];
+let navigationFrame = null;
+function updateNavigation() {
+  const offset = document.querySelector('.header').getBoundingClientRect().height + 30;
+  let current = sections[0];
+  sections.forEach(section => {
+    if (section.getBoundingClientRect().top <= offset) current = section;
+  });
+  if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) current = sections.at(-1);
+  sectionLinks.forEach(link => {
+    if (link.hash === `#${current.id}`) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+  navigationFrame = null;
+}
+window.addEventListener('scroll', () => {
+  if (navigationFrame === null) navigationFrame = requestAnimationFrame(updateNavigation);
+}, { passive: true });
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 760) closeMenu();
+  updateNavigation();
+});
+updateNavigation();
+
 const lightbox = document.querySelector('.lightbox');
 const expandedImage = lightbox.querySelector('img');
 let galleryItems = [];
