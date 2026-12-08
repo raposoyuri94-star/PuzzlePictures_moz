@@ -16,3 +16,9 @@ Run `npm run check` for strict TypeScript checks. Run `npm run build` to type-ch
 The portfolio uses all eight user-supplied photographs, exported as optimized JPEGs with descriptive filenames in `public/assets/photos/`. The original PNGs are preserved in `references/screenshots/`. Earlier Fancy Africa photographs remain available in the assets folder but are not displayed.
 
 The gallery supports category filters, keyboard navigation with the left/right arrow keys, swipe navigation on touch devices, and Escape to close.
+
+## Booking requests
+
+The responsive booking form collects a name, service, preferred date, location and optional notes. Clients review the request, then open WhatsApp with the details prefilled. The client must send the message and the agency must confirm availability; the form does not reserve dates or store requests on a server.
+
+The photographer's confirmed WhatsApp number is configured in `puzzle-pictures/src/Booking.tsx`. A direct WhatsApp contact link and the Instagram profile are also available beside the form.

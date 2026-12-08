@@ -131,3 +131,41 @@ h2{font-size:clamp(32px,3.2vw,48px);letter-spacing:-.045em}
 @media(max-width:360px){.hero-composition{height:410px}.filters button{padding:9px 10px}h1{font-size:40px}h3{font-size:13px}}
 @media(max-width:760px){.hero-copy{padding:8px 0 32px}.hero-composition{height:400px}.hero-main{margin-bottom:30px}.hero-side{padding-top:50px}.hero-secondary{max-height:none}.about,.contact{grid-template-columns:1fr;gap:22px;padding:40px 6%}.about h2,.contact h2,.section-heading h2{font-size:34px}.about-copy p,.contact-copy p{font-size:15px}.image-open{transform:none}.service-layout{margin-top:25px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+.booking{background:var(--paper);color:var(--ink);border-top:1px solid var(--line);align-items:start;padding-top:70px;padding-bottom:70px}
+.booking-intro>p{font-size:16px;line-height:1.8;max-width:410px;color:var(--muted);margin-top:24px}
+.booking-intro .booking-note{font-size:14px;margin-top:18px}
+.whatsapp-contact{display:inline-flex;align-items:center;gap:13px;margin-top:30px;padding:14px 0;color:var(--accent);font-size:16px}
+.whatsapp-contact svg{flex-shrink:0}
+.whatsapp-contact small{display:block;margin-top:5px;color:var(--muted);font-size:14px}
+.booking-instagram{display:flex;align-items:center;gap:13px;width:fit-content;min-height:44px;font-size:14px;margin-top:10px;color:var(--muted)}
+.booking-instagram:hover,.whatsapp-contact:hover{color:var(--ink)}
+.booking-content{min-width:0}
+.booking-form{display:grid;grid-template-columns:1fr 1fr;gap:20px 18px}
+.form-note{grid-column:1/-1;font-size:13px;line-height:1.6;color:var(--muted);margin-bottom:2px}
+.field{display:flex;flex-wrap:wrap;align-items:baseline;gap:9px;font-size:14px;min-width:0}
+.field-wide{grid-column:1/-1}
+.field input,.field select,.field textarea{display:block;width:100%;min-width:0;max-width:100%;font:inherit;font-size:16px;line-height:1.5;padding:12px 13px;border:1px solid var(--line);border-radius:3px;background:#fff;color:var(--ink)}
+.field input,.field select{min-height:49px}
+.field textarea{resize:vertical;min-height:106px}
+.field input::placeholder,.field textarea::placeholder{color:rgb(42 12 27 / 55%)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--accent);outline-offset:2px}
+.field select{appearance:none;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%232A0C1B' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.optional{font-size:12px;color:var(--muted)}
+.booking-form .primary{border:0;margin-top:2px;justify-self:start;min-height:48px}
+.field-error{font-size:14px;color:var(--accent);line-height:1.5}
+.booking-result{margin-top:30px;border:1px solid var(--accent);border-radius:3px;padding:24px;scroll-margin-top:115px}
+.booking-result:focus{outline:2px solid var(--accent);outline-offset:4px}
+.booking-result h3{font-size:21px;margin-bottom:20px}
+.booking-result dl{margin:0}
+.booking-result dl>div{display:grid;grid-template-columns:125px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.6}
+.booking-result dt{color:var(--muted)}
+.booking-result dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.booking-result>p{font-size:14px;line-height:1.7;color:var(--muted);margin-top:20px}
+.booking-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:20px}
+.booking-actions .primary{gap:10px;margin:0;padding:14px 18px;font-size:14px}
+.copy-request{background:transparent;border:0;border-bottom:1px solid var(--ink);padding:8px 0;font-size:14px}
+.booking-result .copy-status{margin-top:14px;font-size:13px}
+.copy-status:empty{display:none}
+@media(max-width:760px){.booking{grid-template-columns:1fr;gap:32px;padding:40px 6%}.booking-intro>p{font-size:15px;margin-top:20px}.booking-form{gap:18px 14px}.booking-result{padding:20px}.booking-result dl>div{grid-template-columns:105px 1fr}.booking-actions{align-items:flex-start;gap:14px}.booking-actions .primary{font-size:13px}}
+@media(max-width:480px){.booking-form{grid-template-columns:1fr}.booking-form .primary{width:100%;justify-content:center}.booking-result dl>div{grid-template-columns:1fr;gap:3px}.booking-actions{flex-direction:column}.booking-actions .primary{width:100%;justify-content:center}.booking-result{padding:18px}}
