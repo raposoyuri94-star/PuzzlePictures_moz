@@ -121,7 +121,7 @@ h2{font-size:clamp(32px,3.2vw,48px);letter-spacing:-.045em}
 .service-list{max-width:100%}
 .contact{display:grid;grid-template-columns:1fr 1.15fr;gap:8%;padding:60px 5%;background:var(--ink);color:var(--paper)}
 .contact-copy p{font-size:16px;line-height:1.8;max-width:470px;color:var(--paper)}
-.contact-copy .primary{margin-top:24px}.contact-copy .primary:hover{background:var(--paper);color:var(--ink)}
+.instagram-link{display:inline-flex;align-items:center;justify-content:center;min-width:48px;min-height:48px;margin-top:20px;color:#FFE0EB}.instagram-link:hover{color:var(--paper)}
 .contact-handle{display:block;font-size:13px;color:var(--paper);margin-top:16px}
 .work-footer{justify-content:flex-end}
 
