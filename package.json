@@ -1,9 +1,12 @@
 {
   "name": "puzzle-pictures-workspace",
   "private": true,
+  "workspaces": ["puzzle-pictures"],
   "scripts": {
-    "dev": "npm --prefix puzzle-pictures run dev",
-    "start": "npm --prefix puzzle-pictures start",
-    "check": "npm --prefix puzzle-pictures run check"
+    "dev": "npm run dev --workspace=puzzle-pictures",
+    "start": "npm run start --workspace=puzzle-pictures",
+    "check": "npm run check --workspace=puzzle-pictures",
+    "build": "npm run build --workspace=puzzle-pictures",
+    "preview": "npm run preview --workspace=puzzle-pictures"
   }
 }
