@@ -70,13 +70,4 @@ expandedImage.addEventListener('touchend', event => {
   touchStart = null;
 }, { passive: true });
 
-const serviceDetails = [...document.querySelectorAll('[data-service-image]')];
-serviceDetails.forEach(detail => detail.addEventListener('toggle', () => {
-  if (!detail.open) return;
-  serviceDetails.forEach(other => { if (other !== detail) other.open = false; });
-  const image = document.querySelector('#service-image');
-  image.src = `assets/photos/${detail.dataset.serviceImage}`;
-  image.alt = detail.dataset.serviceAlt;
-  document.querySelector('#service-image-label').textContent = detail.querySelector('summary>span').textContent;
-}));
 document.querySelector('#year').textContent = new Date().getFullYear();
