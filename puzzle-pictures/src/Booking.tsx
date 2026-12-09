@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 
-const whatsappNumber = '2588491505556';
+const whatsappNumber = '258849150556';
 const whatsappUrl = `https://wa.me/${whatsappNumber}`;
 const services = ['Retrato individual', 'Moda e editorial', 'Lifestyle e marcas', 'Casamento', 'Outro'];
 
@@ -78,7 +78,7 @@ export default function Booking() {
       <h2 id="contact-title">Marcar uma sessão</h2>
       <p>Escolha o serviço e indique a data e o local. Pode rever o pedido antes de o enviar ao fotógrafo pelo WhatsApp.</p>
       <p className="booking-note">A marcação fica confirmada depois de combinar a disponibilidade e o orçamento com a agência.</p>
-      <a className="whatsapp-contact" href={whatsappUrl} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /><span>Falar com o fotógrafo<small>+258 8491505556</small></span></a>
+      <a className="whatsapp-contact" href={whatsappUrl} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /><span>Falar com o fotógrafo<small>+258 84 915 0556</small></span></a>
       <a className="booking-instagram" href="https://www.instagram.com/puzzlepictures_moz/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Puzzle Pictures"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" strokeWidth="1.7" /><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="1.7" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" /></svg><span>@puzzlepictures_moz</span></a>
     </div>
     <div className="booking-content">
