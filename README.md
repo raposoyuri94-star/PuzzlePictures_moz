@@ -17,6 +17,8 @@ The portfolio uses all eight user-supplied photographs, exported as optimized JP
 
 The gallery supports category filters, keyboard navigation with the left/right arrow keys, swipe navigation on touch devices, and Escape to close.
 
+Four website photos use cleaned copies in `puzzle-pictures/public/assets/photos/`: `portrait-coral-clean.jpg`, `portrait-denim-clean.jpg`, `studio-closeup-clean.jpg` and `studio-blue-clean.jpg`. The built-in image editor repaired the areas occupied by Instagram arrows and pagination dots. Only those small repaired regions were applied to the original photographs; the original uploads and unedited JPEGs are preserved. Prompt used for each image: "Remove ONLY the Instagram UI baked into this screenshot: any circular next/previous arrow button at the right edge (including a partially visible white circle), and any small white/grey carousel pagination dots at the very bottom. Reconstruct only the small background pixels hidden by these controls. Keep the original photo's composition, crop, subject identity, face, expression, hair, clothing, pose, lighting, colours, texture and all other photographic details unchanged. Do not retouch or enhance the person. No text, new objects or UI."
+
 ## Booking requests
 
 The responsive booking form collects a name, service, preferred date, location and optional notes. Clients review the request, then open WhatsApp with the details prefilled. The client must send the message and the agency must confirm availability; the form does not reserve dates or store requests on a server.

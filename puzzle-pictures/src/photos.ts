@@ -1,9 +1,9 @@
 export type Category = 'all' | 'portrait' | 'lifestyle' | 'moments';
-export interface Photo { src: string; title: string; caption: string; alt: string; width: number; height: number; category: Exclude<Category, 'all'>; label?: string; crop: boolean; position?: string; }
+export interface Photo { src: string; title: string; caption: string; alt: string; width: number; height: number; category: Exclude<Category, 'all'>; label?: string; position?: string; }
 
 export const photos: Photo[] = [
   {
-    "src": `${import.meta.env.BASE_URL}assets/photos/portrait-coral.jpg`,
+    "src": `${import.meta.env.BASE_URL}assets/photos/portrait-coral-clean.jpg`,
     "title": "Blazer coral",
     "caption": "Blazer coral, Retrato editorial",
     "alt": "Homem com blazer coral ajusta a lapela à luz do sol",
@@ -11,7 +11,6 @@ export const photos: Photo[] = [
     "height": 919,
     "category": "portrait",
     "label": "Retrato editorial",
-    "crop": false
   },
   {
     "src": `${import.meta.env.BASE_URL}assets/photos/lifestyle-palms.jpg`,
@@ -22,17 +21,15 @@ export const photos: Photo[] = [
     "height": 934,
     "category": "lifestyle",
     "label": "Lifestyle",
-    "crop": false
   },
   {
-    "src": `${import.meta.env.BASE_URL}assets/photos/studio-blue.jpg`,
+    "src": `${import.meta.env.BASE_URL}assets/photos/studio-blue-clean.jpg`,
     "title": "Retrato em estúdio",
     "caption": "Retrato em estúdio",
     "alt": "Mulher de camisa verde sentada num banco em estúdio com fundo azul",
     "width": 604,
     "height": 970,
     "category": "portrait",
-    "crop": false,
     "position": "center top"
   },
   {
@@ -44,7 +41,6 @@ export const photos: Photo[] = [
     "height": 915,
     "category": "lifestyle",
     "label": "Lifestyle",
-    "crop": false
   },
   {
     "src": `${import.meta.env.BASE_URL}assets/photos/wedding-details.jpg`,
@@ -54,10 +50,9 @@ export const photos: Photo[] = [
     "width": 649,
     "height": 942,
     "category": "moments",
-    "crop": false
   },
   {
-    "src": `${import.meta.env.BASE_URL}assets/photos/portrait-denim.jpg`,
+    "src": `${import.meta.env.BASE_URL}assets/photos/portrait-denim-clean.jpg`,
     "title": "Retrato no carro",
     "caption": "Retrato no carro, Retrato espontâneo",
     "alt": "Mulher de casaco de ganga sorri no interior de um carro",
@@ -65,7 +60,6 @@ export const photos: Photo[] = [
     "height": 918,
     "category": "portrait",
     "label": "Retrato espontâneo",
-    "crop": true
   },
   {
     "src": `${import.meta.env.BASE_URL}assets/photos/portrait-poolside.jpg`,
@@ -76,10 +70,9 @@ export const photos: Photo[] = [
     "height": 912,
     "category": "portrait",
     "label": "Retrato editorial",
-    "crop": false
   },
   {
-    "src": `${import.meta.env.BASE_URL}assets/photos/studio-closeup.jpg`,
+    "src": `${import.meta.env.BASE_URL}assets/photos/studio-closeup-clean.jpg`,
     "title": "Retrato aproximado",
     "caption": "Retrato aproximado, Retrato em estúdio",
     "alt": "Retrato aproximado de uma mulher de camisa às riscas sobre fundo azul",
@@ -87,6 +80,5 @@ export const photos: Photo[] = [
     "height": 939,
     "category": "portrait",
     "label": "Retrato em estúdio",
-    "crop": true
   }
 ];

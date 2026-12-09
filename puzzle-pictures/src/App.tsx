@@ -146,7 +146,7 @@ export default function App() {
           {filters.map(item => <button key={item.id} className={filter === item.id ? 'active' : ''} data-filter={item.id} aria-pressed={filter === item.id} onClick={() => setFilter(item.id)}>{item.label}{item.id === 'all' && <> <span>{photos.length}</span></>}</button>)}
         </div><p className="collection-label" aria-live="polite"><span id="photo-count">{visiblePhotos.length}</span> fotografias</p></div>
         <div className="gallery">{visiblePhotos.map(photo => <figure key={photo.src} className="project" data-category={photo.category}>
-          <PhotoButton photo={photo} onOpen={openPhoto} className={photo.crop ? 'screenshot-crop' : ''} />
+          <PhotoButton photo={photo} onOpen={openPhoto} />
           <figcaption><h3>{photo.title}</h3>{photo.label && <span>{photo.label}</span>}</figcaption>
         </figure>)}</div>
         <div className="work-footer"><a className="text-link" href="https://www.instagram.com/puzzlepictures_moz/" target="_blank" rel="noopener noreferrer">Portfólio no Instagram</a></div>
