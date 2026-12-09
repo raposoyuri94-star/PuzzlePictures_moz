@@ -22,3 +22,9 @@ The gallery supports category filters, keyboard navigation with the left/right a
 The responsive booking form collects a name, service, preferred date, location and optional notes. Clients review the request, then open WhatsApp with the details prefilled. The client must send the message and the agency must confirm availability; the form does not reserve dates or store requests on a server.
 
 The photographer's confirmed WhatsApp number is configured in `puzzle-pictures/src/Booking.tsx`. A direct WhatsApp contact link and the Instagram profile are also available beside the form.
+
+## GitHub Pages
+
+Pushes to `main` build and deploy the website through `.github/workflows/deploy-pages.yml`. The workflow installs from the root lockfile, checks TypeScript, builds Vite and publishes `puzzle-pictures/dist`.
+
+In repository Settings > Pages, the source must be **GitHub Actions**, not a branch or `/docs`. Relative asset paths support the project URL at https://raposoyuri94-star.github.io/PuzzlePictures_moz/.
