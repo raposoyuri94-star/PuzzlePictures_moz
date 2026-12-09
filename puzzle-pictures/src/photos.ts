@@ -1,5 +1,5 @@
 export type Category = 'all' | 'portrait' | 'lifestyle' | 'moments';
-export interface Photo { src: string; title: string; caption: string; alt: string; width: number; height: number; category: Exclude<Category, 'all'>; label?: string; tall: boolean; crop: boolean; }
+export interface Photo { src: string; title: string; caption: string; alt: string; width: number; height: number; category: Exclude<Category, 'all'>; label?: string; crop: boolean; position?: string; }
 
 export const photos: Photo[] = [
   {
@@ -11,7 +11,6 @@ export const photos: Photo[] = [
     "height": 919,
     "category": "portrait",
     "label": "Retrato editorial",
-    "tall": true,
     "crop": false
   },
   {
@@ -23,7 +22,6 @@ export const photos: Photo[] = [
     "height": 934,
     "category": "lifestyle",
     "label": "Lifestyle",
-    "tall": false,
     "crop": false
   },
   {
@@ -34,8 +32,8 @@ export const photos: Photo[] = [
     "width": 604,
     "height": 970,
     "category": "portrait",
-    "tall": true,
-    "crop": true
+    "crop": false,
+    "position": "center top"
   },
   {
     "src": `${import.meta.env.BASE_URL}assets/photos/lifestyle-garden.jpg`,
@@ -46,7 +44,6 @@ export const photos: Photo[] = [
     "height": 915,
     "category": "lifestyle",
     "label": "Lifestyle",
-    "tall": false,
     "crop": false
   },
   {
@@ -57,7 +54,6 @@ export const photos: Photo[] = [
     "width": 649,
     "height": 942,
     "category": "moments",
-    "tall": true,
     "crop": false
   },
   {
@@ -69,7 +65,6 @@ export const photos: Photo[] = [
     "height": 918,
     "category": "portrait",
     "label": "Retrato espontâneo",
-    "tall": false,
     "crop": true
   },
   {
@@ -81,7 +76,6 @@ export const photos: Photo[] = [
     "height": 912,
     "category": "portrait",
     "label": "Retrato editorial",
-    "tall": false,
     "crop": false
   },
   {
@@ -93,7 +87,6 @@ export const photos: Photo[] = [
     "height": 939,
     "category": "portrait",
     "label": "Retrato em estúdio",
-    "tall": false,
     "crop": true
   }
 ];

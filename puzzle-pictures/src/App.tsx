@@ -76,7 +76,7 @@ function Navbar() {
 
 function PhotoButton({ photo, onOpen, className = '', hero = false }: { photo: Photo; onOpen: (photo: Photo) => void; className?: string; hero?: boolean }) {
   return <button className={`photo-button ${className}`} data-image={photo.src} aria-label={`Ampliar ${photo.title}`} onClick={() => onOpen(photo)}>
-    <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading={hero ? 'eager' : 'lazy'} fetchPriority={hero ? 'high' : 'auto'} />
+    <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} style={photo.position ? { objectPosition: photo.position } : undefined} loading={hero ? 'eager' : 'lazy'} fetchPriority={hero ? 'high' : 'auto'} />
     {!hero && <span className="image-open" aria-hidden="true">Ver</span>}
   </button>;
 }
@@ -145,7 +145,7 @@ export default function App() {
         <div className="work-toolbar"><div className="filters" role="group" aria-label="Filtrar fotografias">
           {filters.map(item => <button key={item.id} className={filter === item.id ? 'active' : ''} data-filter={item.id} aria-pressed={filter === item.id} onClick={() => setFilter(item.id)}>{item.label}{item.id === 'all' && <> <span>{photos.length}</span></>}</button>)}
         </div><p className="collection-label" aria-live="polite"><span id="photo-count">{visiblePhotos.length}</span> fotografias</p></div>
-        <div className="gallery">{visiblePhotos.map(photo => <figure key={photo.src} className={`project${photo.tall ? ' project-tall' : ''}`} data-category={photo.category}>
+        <div className="gallery">{visiblePhotos.map(photo => <figure key={photo.src} className="project" data-category={photo.category}>
           <PhotoButton photo={photo} onOpen={openPhoto} className={photo.crop ? 'screenshot-crop' : ''} />
           <figcaption><h3>{photo.title}</h3>{photo.label && <span>{photo.label}</span>}</figcaption>
         </figure>)}</div>
