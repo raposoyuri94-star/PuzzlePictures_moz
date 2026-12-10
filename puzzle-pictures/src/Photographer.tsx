@@ -1,0 +1,32 @@
+const photographer = {
+  name: 'Elton Djudju',
+  bio: `Sou Elton Djudju, fotógrafo moçambicano com mais de 5 anos de experiência em retratos, fotografia de casais, casamentos, projectos corporativos e narrativas visuais criativas. Estudei na Orms Cape Town School of Photography, onde aprofundei a minha abordagem técnica e artística à criação de imagens.
+
+Trabalho entre Maputo e a Cidade do Cabo, combinando uma composição cuidada com emoções naturais, em estúdio ou no exterior.
+
+Estou disponível para colaborações criativas, trabalho com agências e projectos como freelancer.`,
+  // Place the portrait in public/assets/photos and use its filename below.
+  portraitFilename: '',
+};
+
+export default function Photographer() {
+  return <section className="photographer section" id="fotografo" aria-labelledby="photographer-title">
+    <div className="photographer-portrait">
+      {photographer.portraitFilename ? <img
+        src={`${import.meta.env.BASE_URL}assets/photos/${photographer.portraitFilename}`}
+        alt={photographer.name ? `Retrato de ${photographer.name}` : 'O fotógrafo da Puzzle Pictures'}
+        width="720" height="900" loading="lazy"
+      /> : <div className="photographer-placeholder">
+        <svg viewBox="0 0 64 64" width="64" height="64" fill="none" aria-hidden="true"><path d="M10 19h12l5-7h10l5 7h12v32H10z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" /><circle cx="32" cy="35" r="11" stroke="currentColor" strokeWidth="1.5" /><path d="M46 25h3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
+        <span>Por trás da câmara</span>
+        <small>Puzzle Pictures</small>
+      </div>}
+    </div>
+    <div className="photographer-copy">
+      <h2 id="photographer-title">Conheça<br />o fotógrafo.</h2>
+      {photographer.name && <h3>{photographer.name}</h3>}
+      <p className="photographer-bio">{photographer.bio || 'Em breve, conheça a pessoa por trás das fotografias: a sua história, as suas inspirações e a forma como vê cada sessão.'}</p>
+      <div className="photographer-conversation"><p>Tem uma ideia para uma sessão?</p><a className="button primary" href="https://wa.me/258849150556" target="_blank" rel="noopener noreferrer">Converse com o fotógrafo</a></div>
+    </div>
+  </section>;
+}

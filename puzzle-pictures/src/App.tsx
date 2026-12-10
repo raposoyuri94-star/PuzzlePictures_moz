@@ -6,8 +6,9 @@ import SiteDetails, { Footer } from './SiteDetails';
 const links = [
   { id: 'inicio', label: 'Início' },
   { id: 'trabalhos', label: 'Portfólio' },
-  { id: 'sobre', label: 'A agência' },
+  { id: 'sobre', label: 'Sobre' },
   { id: 'servicos', label: 'Serviços' },
+  { id: 'fotografo', label: 'O fotógrafo' },
   { id: 'contacto', label: 'Contacto' },
 ];
 const filters: { id: Category; label: string }[] = [
