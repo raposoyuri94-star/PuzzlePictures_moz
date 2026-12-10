@@ -137,11 +137,11 @@ export default function App() {
     <Navbar />
     <main id="conteudo">
       <section className="hero" id="inicio" aria-labelledby="hero-title">
-        <div className="hero-copy"><h1 id="hero-title">Retratos<br />Moda<br />Casamentos</h1><p className="hero-description">Puzzle Pictures, Moçambique.<br />Sessões em estúdio e no exterior.</p><a className="button primary" href="#trabalhos">Ver portfólio</a></div>
-        <div className="hero-composition"><PhotoButton photo={photos[0]} onOpen={openPhoto} className="hero-main" hero /><div className="hero-side"><PhotoButton photo={photos[2]} onOpen={openPhoto} className="hero-secondary" hero /></div></div>
+        <div className="hero-copy"><p className="hero-location">Fotografia em Moçambique</p><h1 id="hero-title">O seu momento.<br />O nosso olhar.</h1><p className="hero-description">Retratos, moda e casamentos.<br />Fotografia com espaço para ser quem é.</p><div className="hero-actions"><a className="button primary" href="#trabalhos">Explorar portfólio</a><a className="hero-booking" href="#contacto">Marcar uma sessão</a></div><p className="hero-footnote">Em estúdio ou no exterior. Vamos combinar?</p></div>
+        <div className="hero-composition"><PhotoButton photo={photos[0]} onOpen={openPhoto} className="hero-main" hero /><div className="hero-side"><PhotoButton photo={photos[2]} onOpen={openPhoto} className="hero-secondary" hero /><p>Um olhar de perto.<br /><span>Retratos por Puzzle Pictures</span></p></div></div>
       </section>
       <section className="work section" id="trabalhos" aria-labelledby="work-title">
-        <div className="section-heading"><h2 id="work-title">Trabalho seleccionado</h2></div>
+        <div className="section-heading"><h2 id="work-title">O nosso olhar,<br />em fotografias.</h2><p>Explore os retratos e os momentos.<br />Toque numa fotografia para a ver de perto.</p></div>
         <div className="work-toolbar"><div className="filters" role="group" aria-label="Filtrar fotografias">
           {filters.map(item => <button key={item.id} className={filter === item.id ? 'active' : ''} data-filter={item.id} aria-pressed={filter === item.id} onClick={() => setFilter(item.id)}>{item.label}{item.id === 'all' && <> <span>{photos.length}</span></>}</button>)}
         </div><p className="collection-label" aria-live="polite"><span id="photo-count">{visiblePhotos.length}</span> fotografias</p></div>
