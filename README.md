@@ -27,6 +27,18 @@ The photographer's confirmed WhatsApp number is configured in `puzzle-pictures/s
 
 ## GitHub Pages
 
+## Optional visitor analytics and privacy
+
+The Portuguese privacy section includes booking terms and an analytics preference panel. Google Analytics loads only after acceptance and when a valid GA4 measurement ID is configured. Rejecting leaves analytics off; preferences can be changed from the privacy section and expire after 180 days. Booking fields are never included in the custom pageview; its URL excludes query strings and hashes.
+
+For local setup, copy `puzzle-pictures/.env.example` to `puzzle-pictures/.env.local` and set `VITE_GA_MEASUREMENT_ID` to your own `G-...` ID. For GitHub Pages, set the repository Actions variable `VITE_GA_MEASUREMENT_ID` and rebuild. No Google account or property has been created by this change.
+
+Before enabling a real property, disable Enhanced Measurement (especially form interactions and automatic page changes), advertising features, user-provided data collection and unnecessary data sharing in Google Analytics. Set and confirm event retention in the account and update the privacy notice with the actual retention period before publishing. These account settings cannot be enforced by the frontend. Aggregate report retention may differ from event retention. Review the notice for your actual business practices and audience.
+
+Review in a clean browser: without an ID, the notice and preferences remain available with no Google Analytics requests. With an ID, confirm no `googletagmanager.com` or Analytics collection requests before acceptance or after rejection; accept to load the tag and send a pageview. Reload to check saved preferences, then withdraw using the privacy controls and verify subsequent collection is blocked and `_ga` cookies are cleared. Booking should still work after rejection. Browser blockers may prevent accepted analytics.
+
+### Deployment
+
 Pushes to `main` build and deploy the website through `.github/workflows/deploy-pages.yml`. The workflow installs from the root lockfile, checks TypeScript, builds Vite and publishes `puzzle-pictures/dist`.
 
 In repository Settings > Pages, the source must be **GitHub Actions**, not a branch or `/docs`. Relative asset paths support the project URL at https://raposoyuri94-star.github.io/PuzzlePictures_moz/.

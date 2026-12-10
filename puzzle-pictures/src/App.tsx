@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { Category, Photo } from './photos';
 import { photos } from './photos';
 import SiteDetails, { Footer } from './SiteDetails';
+import Privacy from './Privacy';
 
 const links = [
   { id: 'inicio', label: 'Início' },
@@ -152,6 +153,7 @@ export default function App() {
         <div className="work-footer"><a className="text-link" href="https://www.instagram.com/puzzlepictures_moz/" target="_blank" rel="noopener noreferrer">Portfólio no Instagram</a></div>
       </section>
       <SiteDetails />
+      <Privacy />
     </main>
     <Footer />
     <Lightbox gallery={gallery} onClose={() => setGallery(null)} onStep={stepPhoto} />
