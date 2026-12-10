@@ -23,6 +23,10 @@ Four website photos use cleaned copies in `puzzle-pictures/public/assets/photos/
 
 The “O fotógrafo” navigation link opens a dedicated introduction before the booking section. Add the name, biography and portrait filename in `puzzle-pictures/src/Photographer.tsx`. Place the portrait in `puzzle-pictures/public/assets/photos/`. Until those fields are filled, the section displays a camera illustration and an introduction marked as coming soon.
 
+## Languages
+
+The header's English/Português button switches the full site between Portuguese and English and remembers the choice in this browser. Portuguese is the default. The switch preserves entered form values and gallery state; dates and the prepared WhatsApp message use the selected language. Visitor-entered text is preserved as written. UI translations are in `puzzle-pictures/src/translations.ts`; the photographer's Portuguese and English biographies are in `Photographer.tsx`. The document language and description also follow the selected language.
+
 ## Booking requests
 
 The responsive booking form collects a name, service, preferred date, location and optional notes. Clients review the request, then open WhatsApp with the details prefilled. The client must send the message and the agency must confirm availability; the form does not reserve dates or store requests on a server.

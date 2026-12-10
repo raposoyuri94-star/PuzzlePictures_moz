@@ -1,3 +1,4 @@
+import { useLanguage } from './Language';
 import { useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 
@@ -18,8 +19,8 @@ function localDate() {
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 }
 
-function formatDate(date: string) {
-  return new Intl.DateTimeFormat('pt-MZ', { dateStyle: 'long' }).format(new Date(`${date}T12:00:00`));
+function formatDate(date: string, language: 'pt' | 'en') {
+  return new Intl.DateTimeFormat(language === 'pt' ? 'pt-MZ' : 'en-GB', { dateStyle: 'long' }).format(new Date(`${date}T12:00:00`));
 }
 
 function WhatsAppIcon() {
@@ -27,6 +28,7 @@ function WhatsAppIcon() {
 }
 
 export default function Booking() {
+  const { t, language } = useLanguage();
   const [request, setRequest] = useState<BookingRequest | null>(null);
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
@@ -36,13 +38,13 @@ export default function Booking() {
   const [today, setToday] = useState(localDate);
 
   const message = request ? [
-    'Olá, Puzzle Pictures. Gostaria de consultar disponibilidade para uma sessão.',
+    t('Olá, Puzzle Pictures. Gostaria de consultar disponibilidade para uma sessão.'),
     '',
-    `Nome: ${request.name}`,
-    `Serviço: ${request.service}`,
-    `Data pretendida: ${formatDate(request.date)}`,
-    `Local: ${request.location}`,
-    ...(request.notes ? [`Detalhes: ${request.notes}`] : []),
+    `${t("Nome")}: ${request.name}`,
+    `${t("Serviço")}: ${t(request.service)}`,
+    `${t('Data pretendida')}: ${formatDate(request.date, language)}`,
+    `${t("Local")}: ${request.location}`,
+    ...(request.notes ? [`${t("Detalhes")}: ${request.notes}`] : []),
   ].join('\n') : '';
 
   function prepareRequest(event: FormEvent<HTMLFormElement>) {
@@ -76,32 +78,32 @@ export default function Booking() {
 
   return <section className="contact section booking" id="contacto" aria-labelledby="contact-title">
     <div className="booking-intro">
-      <h2 id="contact-title">Marcar uma sessão</h2>
-      <p>Escolha o serviço e indique a data e o local. Pode rever o pedido antes de o enviar ao fotógrafo pelo WhatsApp.</p>
-      <p className="booking-note">A marcação fica confirmada depois de combinar a disponibilidade e o orçamento com a agência.</p>
-      <ol className="booking-steps"><li><strong>Conte-nos a sua ideia</strong><span>Escolha o serviço, a data e o local.</span></li><li><strong>Reveja o pedido</strong><span>Confirme os detalhes antes de enviar.</span></li><li><strong>Combine pelo WhatsApp</strong><span>Falamos sobre disponibilidade e orçamento.</span></li></ol>
-      <a className="whatsapp-contact" href={whatsappUrl} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /><span>Falar com o fotógrafo<small>+258 84 915 0556</small></span></a>
-      <a className="booking-instagram" href="https://www.instagram.com/puzzlepictures_moz/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Puzzle Pictures"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" strokeWidth="1.7" /><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="1.7" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" /></svg><span>@puzzlepictures_moz</span></a>
+      <h2 id="contact-title">{t("Marcar uma sessão")}</h2>
+      <p>{t("Escolha o serviço e indique a data e o local. Pode rever o pedido antes de o enviar ao fotógrafo pelo WhatsApp.")}</p>
+      <p className="booking-note">{t("A marcação fica confirmada depois de combinar a disponibilidade e o orçamento com a agência.")}</p>
+      <ol className="booking-steps"><li><strong>{t("Conte-nos a sua ideia")}</strong><span>{t("Escolha o serviço, a data e o local.")}</span></li><li><strong>{t("Reveja o pedido")}</strong><span>{t("Confirme os detalhes antes de enviar.")}</span></li><li><strong>{t("Combine pelo WhatsApp")}</strong><span>{t("Falamos sobre disponibilidade e orçamento.")}</span></li></ol>
+      <a className="whatsapp-contact" href={whatsappUrl} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /><span>{t("Falar com o fotógrafo")}<small>+258 84 915 0556</small></span></a>
+      <a className="booking-instagram" href="https://www.instagram.com/puzzlepictures_moz/" target="_blank" rel="noopener noreferrer" aria-label={t("Instagram da Puzzle Pictures")}><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" strokeWidth="1.7" /><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="1.7" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" /></svg><span>{t("@puzzlepictures_moz")}</span></a>
     </div>
     <div className="booking-content">
       <form className="booking-form" ref={formRef} onSubmit={prepareRequest} onChange={() => { setRequest(null); setCopied(false); setDateError(''); }}>
-        <p className="form-note">Todos os campos são obrigatórios, excepto os detalhes.</p>
-        <label className="field field-wide">Nome<input name="name" autoComplete="name" required minLength={2} maxLength={100} placeholder="O seu nome" pattern=".*\S.*" /></label>
-        <div className="field"><label htmlFor="booking-service">Serviço</label><select id="booking-service" name="service" required defaultValue=""><option value="" disabled>Escolha o serviço</option>{services.map(service => <option key={service}>{service}</option>)}</select></div>
-        <label className="field">Data pretendida<input name="date" type="date" required min={today} onFocus={() => setToday(localDate())} aria-describedby={dateError ? 'date-error' : undefined} aria-invalid={dateError ? true : undefined} /></label>
-        {dateError && <p className="field-error field-wide" id="date-error" role="alert">{dateError}</p>}
-        <label className="field field-wide">Local<input name="location" autoComplete="address-level2" required maxLength={160} pattern=".*\S.*" placeholder="Cidade, estúdio ou local do evento" /></label>
-        <label className="field field-wide">Detalhes <span className="optional">Opcional</span><textarea name="notes" rows={3} maxLength={1500} placeholder="Número de pessoas, referências ou outras informações" /></label>
-        <button className="button primary field-wide" type="submit">Rever pedido</button>
-        <p className="form-note">Este passo ainda não envia o pedido nem reserva a data.</p>
+        <p className="form-note">{t("Todos os campos são obrigatórios, excepto os detalhes.")}</p>
+        <label className="field field-wide">{t("Nome")}<input name="name" autoComplete="name" required minLength={2} maxLength={100} placeholder={t("O seu nome")} pattern=".*\S.*" /></label>
+        <div className="field"><label htmlFor="booking-service">{t("Serviço")}</label><select id="booking-service" name="service" required defaultValue=""><option value="" disabled>{t("Escolha o serviço")}</option>{services.map(service => <option key={service} value={service}>{t(service)}</option>)}</select></div>
+        <label className="field">{t("Data pretendida")}<input name="date" type="date" required min={today} onFocus={() => setToday(localDate())} aria-describedby={dateError ? 'date-error' : undefined} aria-invalid={dateError ? true : undefined} /></label>
+        {dateError && <p className="field-error field-wide" id="date-error" role="alert">{t(dateError)}</p>}
+        <label className="field field-wide">{t("Local")}<input name="location" autoComplete="address-level2" required maxLength={160} pattern=".*\S.*" placeholder={t("Cidade, estúdio ou local do evento")} /></label>
+        <label className="field field-wide">{t("Detalhes")}<span className="optional">{t("Opcional")}</span><textarea name="notes" rows={3} maxLength={1500} placeholder={t("Número de pessoas, referências ou outras informações")} /></label>
+        <button className="button primary field-wide" type="submit">{t("Rever pedido")}</button>
+        <p className="form-note">{t("Este passo ainda não envia o pedido nem reserva a data.")}</p>
       </form>
       {request && <div className="booking-result" ref={resultRef} tabIndex={-1} aria-labelledby="booking-result-title">
-        <h3 id="booking-result-title">O seu pedido</h3>
-        <button className="edit-request" type="button" onClick={() => { setRequest(null); formRef.current?.querySelector('input')?.focus(); }}>Editar os detalhes</button>
-        <dl><div><dt>Nome</dt><dd>{request.name}</dd></div><div><dt>Serviço</dt><dd>{request.service}</dd></div><div><dt>Data pretendida</dt><dd>{formatDate(request.date)}</dd></div><div><dt>Local</dt><dd>{request.location}</dd></div>{request.notes && <div><dt>Detalhes</dt><dd>{request.notes}</dd></div>}</dl>
-        <p>O WhatsApp abre com os dados preenchidos. Envie a mensagem para consultar disponibilidade.</p>
-        <div className="booking-actions"><a className="button primary" href={`${whatsappUrl}?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer"><WhatsAppIcon />Continuar no WhatsApp</a><button className="copy-request" type="button" onClick={copyRequest}>{copied ? 'Pedido copiado' : 'Copiar pedido'}</button></div>
-        <p className="copy-status" role="status">{copyError ? 'Não foi possível copiar. Pode enviar o pedido pelo botão do WhatsApp.' : copied ? 'Pode colar o pedido numa conversa.' : ''}</p>
+        <h3 id="booking-result-title">{t("O seu pedido")}</h3>
+        <button className="edit-request" type="button" onClick={() => { setRequest(null); formRef.current?.querySelector('input')?.focus(); }}>{t("Editar os detalhes")}</button>
+        <dl><div><dt>{t("Nome")}</dt><dd>{request.name}</dd></div><div><dt>{t("Serviço")}</dt><dd>{t(request.service)}</dd></div><div><dt>{t("Data pretendida")}</dt><dd>{formatDate(request.date, language)}</dd></div><div><dt>{t("Local")}</dt><dd>{request.location}</dd></div>{request.notes && <div><dt>{t("Detalhes")}</dt><dd>{request.notes}</dd></div>}</dl>
+        <p>{t("O WhatsApp abre com os dados preenchidos. Envie a mensagem para consultar disponibilidade.")}</p>
+        <div className="booking-actions"><a className="button primary" href={`${whatsappUrl}?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer"><WhatsAppIcon />{t("Continuar no WhatsApp")}</a><button className="copy-request" type="button" onClick={copyRequest}>{copied ? t('Pedido copiado') : t('Copiar pedido')}</button></div>
+        <p className="copy-status" role="status">{copyError ? t('Não foi possível copiar. Pode enviar o pedido pelo botão do WhatsApp.') : copied ? t('Pode colar o pedido numa conversa.') : ''}</p>
       </div>}
     </div>
   </section>;
