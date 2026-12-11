@@ -12,17 +12,17 @@ I work between Maputo and Cape Town, blending clean composition with natural emo
 
 I’m available for creative collaborations, agency work, and freelance projects.`,
   // Place the portrait in public/assets/photos and use its filename below.
-  portraitFilename: '',
+  portraitFilename: 'elton-djudju.jpg',
 };
 
 export default function Photographer() {
   const { t, language } = useLanguage();
   return <section className="photographer section" id="fotografo" aria-labelledby="photographer-title">
-    <div className="photographer-portrait">
+    <div className={photographer.portraitFilename ? 'photographer-portrait has-photo' : 'photographer-portrait'}>
       {photographer.portraitFilename ? <img
         src={`${import.meta.env.BASE_URL}assets/photos/${photographer.portraitFilename}`}
         alt={photographer.name ? `${t('Retrato de')} ${photographer.name}` : t('O fotógrafo da Puzzle Pictures')}
-        width="720" height="900" loading="lazy"
+        width="636" height="636" loading="lazy"
       /> : <div className="photographer-placeholder">
         <svg viewBox="0 0 64 64" width="64" height="64" fill="none" aria-hidden="true"><path d="M10 19h12l5-7h10l5 7h12v32H10z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" /><circle cx="32" cy="35" r="11" stroke="currentColor" strokeWidth="1.5" /><path d="M46 25h3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
         <span>{t("Por trás da câmara")}</span>
