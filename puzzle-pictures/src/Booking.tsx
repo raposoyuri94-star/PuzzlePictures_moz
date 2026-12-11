@@ -1,4 +1,5 @@
 import { useLanguage } from './Language';
+import { termsHash } from './Terms';
 import { useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 
@@ -95,7 +96,7 @@ export default function Booking() {
         <label className="field field-wide">{t("Local")}<input name="location" autoComplete="address-level2" required maxLength={160} pattern=".*\S.*" placeholder={t("Cidade, estúdio ou local do evento")} /></label>
         <label className="field field-wide">{t("Detalhes")}<span className="optional">{t("Opcional")}</span><textarea name="notes" rows={3} maxLength={1500} placeholder={t("Número de pessoas, referências ou outras informações")} /></label>
         <button className="button primary field-wide" type="submit">{t("Rever pedido")}</button>
-        <p className="form-note">{t("Este passo ainda não envia o pedido nem reserva a data.")}</p>
+        <p className="form-note">{t("Este passo ainda não envia o pedido nem reserva a data.")} {t("Ao marcar, aceita os")} <a className="terms-link" href={termsHash}>{t("termos e condições")}</a>.</p>
       </form>
       {request && <div className="booking-result" ref={resultRef} tabIndex={-1} aria-labelledby="booking-result-title">
         <h3 id="booking-result-title">{t("O seu pedido")}</h3>

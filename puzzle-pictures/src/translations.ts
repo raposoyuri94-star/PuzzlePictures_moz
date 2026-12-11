@@ -70,4 +70,5 @@ export const english: Record<string, string> = {
   'Homem de blazer coral e calças azuis junto a uma piscina': 'Man in a coral blazer and blue trousers by a pool',
   'Retrato aproximado': 'Close-up portrait', 'Retrato aproximado, Retrato em estúdio': 'Close-up portrait, studio portrait',
   'Retrato aproximado de uma mulher de camisa às riscas sobre fundo azul': 'Close-up portrait of a woman in a striped shirt against a blue background',
+  'Termos e condições': 'Terms and conditions', 'Ao marcar, aceita os': 'By booking, you accept the', 'termos e condições': 'terms and conditions',
 };
