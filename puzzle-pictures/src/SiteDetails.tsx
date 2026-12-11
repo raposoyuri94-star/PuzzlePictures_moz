@@ -15,7 +15,7 @@ export default function SiteDetails() {
       <div className="faq-list">
         <details><summary>{t("Como confirmo uma marcação?")}</summary><p>{t("Preencha o pedido e envie a mensagem pelo WhatsApp. A sessão fica confirmada depois de combinar a disponibilidade e o orçamento com a agência.")}</p></details>
         <details><summary>{t("As sessões são só em estúdio?")}</summary><p>{t("Fazemos sessões em estúdio e no exterior. Indique a cidade e o local pretendido no pedido para combinarmos os detalhes.")}</p></details>
-        <details><summary>{t("Como posso pedir um orçamento?")}</summary><p>{t("Escolha o serviço e indique a data e o local. Nos detalhes, pode acrescentar o número de pessoas e as suas referências. A agência combina consigo o orçamento pelo WhatsApp.")}</p></details>
+        <details><summary>{t("Como posso pedir um orçamento?")}</summary><p>{t("Escolha o serviço e indique a data e o local. Pode indicar uma estimativa do número de pessoas e, nos detalhes, as suas referências. A agência combina consigo o orçamento pelo WhatsApp.")}</p></details>
       </div>
     </section>
   </>);

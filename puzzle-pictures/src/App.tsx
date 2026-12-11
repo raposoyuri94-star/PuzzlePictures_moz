@@ -93,7 +93,10 @@ function Lightbox({ gallery, onClose, onStep }: { gallery: GalleryState | null; 
   const dialogRef = useRef<HTMLDialogElement>(null);
   const touchStart = useRef<number | null>(null);
   const isOpen = gallery !== null;
-  const photo = gallery?.items[gallery.index];
+  const lastPhoto = useRef<Photo | undefined>(undefined);
+  // Keep the last photo on screen while the viewer fades out.
+  const photo = gallery?.items[gallery.index] ?? lastPhoto.current;
+  if (gallery) lastPhoto.current = photo;
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -132,6 +135,8 @@ export default function App() {
   const { t } = useLanguage();
   const [filter, setFilter] = useState<Category>('all');
   const [gallery, setGallery] = useState<GalleryState | null>(null);
+  // Only animate gallery entrances after the visitor changes the filter, never on page load.
+  const [filtered, setFiltered] = useState(false);
   const visiblePhotos = photos.filter(photo => filter === 'all' || photo.category === filter);
   const openPhoto = (photo: Photo) => {
     const index = visiblePhotos.findIndex(item => item.src === photo.src);
@@ -150,9 +155,10 @@ export default function App() {
       <section className="work section" id="trabalhos" aria-labelledby="work-title">
         <div className="section-heading"><h2 id="work-title">{t("O nosso olhar,")}<br />{t("em fotografias.")}</h2><p>{t("Explore os retratos e os momentos.")}<br />{t("Toque numa fotografia para a ver de perto.")}</p></div>
         <div className="work-toolbar"><div className="filters" role="group" aria-label={t("Filtrar fotografias")}>
-          {filters.map(item => <button key={item.id} className={filter === item.id ? 'active' : ''} data-filter={item.id} aria-pressed={filter === item.id} onClick={() => setFilter(item.id)}>{t(item.label)}{item.id === 'all' && <> <span>{photos.length}</span></>}</button>)}
+          {filters.map(item => <button key={item.id} className={filter === item.id ? 'active' : ''} data-filter={item.id} aria-pressed={filter === item.id} onClick={() => { setFilter(item.id); setFiltered(true); }}>{t(item.label)}{item.id === 'all' && <> <span>{photos.length}</span></>}</button>)}
         </div><p className="collection-label" aria-live="polite"><span id="photo-count">{visiblePhotos.length}</span> {t("fotografias")}</p></div>
-        <div className="gallery">{visiblePhotos.map(photo => <figure key={photo.src} className="project" data-category={photo.category}>
+        <div className={filtered ? 'gallery is-filtered' : 'gallery'}>{visiblePhotos.map((photo, index) => <figure key={photo.src} className="project" data-category={photo.category}
+          style={filtered ? { transitionDelay: `${Math.min(index, 6) * 35}ms` } : undefined}>
           <PhotoButton photo={photo} onOpen={openPhoto} />
           <figcaption><h3>{t(photo.title)}</h3>{photo.label && <span>{t(photo.label)}</span>}</figcaption>
         </figure>)}</div>

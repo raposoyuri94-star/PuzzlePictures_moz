@@ -6,12 +6,14 @@ import type { FormEvent } from 'react';
 const whatsappNumber = '258849150556';
 const whatsappUrl = `https://wa.me/${whatsappNumber}`;
 const services = ['Retrato individual', 'Moda e editorial', 'Lifestyle e marcas', 'Casamento', 'Outro'];
+const peopleRanges = ['1 pessoa', '2 pessoas', '3 a 5 pessoas', '6 a 10 pessoas', '11 a 30 pessoas', '31 a 50 pessoas', '51 a 100 pessoas', '101 a 200 pessoas', 'Mais de 200 pessoas'];
 
 interface BookingRequest {
   name: string;
   service: string;
   date: string;
   location: string;
+  people: string;
   notes: string;
 }
 
@@ -45,6 +47,7 @@ export default function Booking() {
     `${t("Serviço")}: ${t(request.service)}`,
     `${t('Data pretendida')}: ${formatDate(request.date, language)}`,
     `${t("Local")}: ${request.location}`,
+    ...(request.people ? [`${t("Número de pessoas")}: ${t(request.people)}`] : []),
     ...(request.notes ? [`${t("Detalhes")}: ${request.notes}`] : []),
   ].join('\n') : '';
 
@@ -56,6 +59,7 @@ export default function Booking() {
       service: String(values.get('service') ?? ''),
       date: String(values.get('date') ?? ''),
       location: String(values.get('location') ?? '').trim(),
+      people: peopleRanges.includes(String(values.get('people'))) ? String(values.get('people')) : '',
       notes: String(values.get('notes') ?? '').trim(),
     };
     const currentDate = localDate();
@@ -88,20 +92,21 @@ export default function Booking() {
     </div>
     <div className="booking-content">
       <form className="booking-form" ref={formRef} onSubmit={prepareRequest} onChange={() => { setRequest(null); setCopied(false); setDateError(''); }}>
-        <p className="form-note">{t("Todos os campos são obrigatórios, excepto os detalhes.")}</p>
+        <p className="form-note">{t("Todos os campos são obrigatórios, excepto o número de pessoas e os detalhes.")}</p>
         <label className="field field-wide">{t("Nome")}<input name="name" autoComplete="name" required minLength={2} maxLength={100} placeholder={t("O seu nome")} pattern=".*\S.*" /></label>
         <div className="field"><label htmlFor="booking-service">{t("Serviço")}</label><select id="booking-service" name="service" required defaultValue=""><option value="" disabled>{t("Escolha o serviço")}</option>{services.map(service => <option key={service} value={service}>{t(service)}</option>)}</select></div>
         <label className="field">{t("Data pretendida")}<input name="date" type="date" required min={today} onFocus={() => setToday(localDate())} aria-describedby={dateError ? 'date-error' : undefined} aria-invalid={dateError ? true : undefined} /></label>
         {dateError && <p className="field-error field-wide" id="date-error" role="alert">{t(dateError)}</p>}
         <label className="field field-wide">{t("Local")}<input name="location" autoComplete="address-level2" required maxLength={160} pattern=".*\S.*" placeholder={t("Cidade, estúdio ou local do evento")} /></label>
-        <label className="field field-wide">{t("Detalhes")}<span className="optional">{t("Opcional")}</span><textarea name="notes" rows={3} maxLength={1500} placeholder={t("Número de pessoas, referências ou outras informações")} /></label>
+        <div className="field field-wide"><label htmlFor="booking-people">{t("Número de pessoas")}</label><span className="optional" id="booking-people-hint">{t("Opcional. Uma estimativa é suficiente.")}</span><select id="booking-people" name="people" defaultValue="" aria-describedby="booking-people-hint"><option value="">{t("Ainda não sei")}</option>{peopleRanges.map(range => <option key={range} value={range}>{t(range)}</option>)}</select></div>
+        <label className="field field-wide">{t("Detalhes")}<span className="optional">{t("Opcional")}</span><textarea name="notes" rows={3} maxLength={1500} placeholder={t("Referências, ideias ou outras informações")} /></label>
         <button className="button primary field-wide" type="submit">{t("Rever pedido")}</button>
         <p className="form-note">{t("Este passo ainda não envia o pedido nem reserva a data.")} {t("Ao marcar, aceita os")} <a className="terms-link" href={termsHash}>{t("termos e condições")}</a>.</p>
       </form>
       {request && <div className="booking-result" ref={resultRef} tabIndex={-1} aria-labelledby="booking-result-title">
         <h3 id="booking-result-title">{t("O seu pedido")}</h3>
         <button className="edit-request" type="button" onClick={() => { setRequest(null); formRef.current?.querySelector('input')?.focus(); }}>{t("Editar os detalhes")}</button>
-        <dl><div><dt>{t("Nome")}</dt><dd>{request.name}</dd></div><div><dt>{t("Serviço")}</dt><dd>{t(request.service)}</dd></div><div><dt>{t("Data pretendida")}</dt><dd>{formatDate(request.date, language)}</dd></div><div><dt>{t("Local")}</dt><dd>{request.location}</dd></div>{request.notes && <div><dt>{t("Detalhes")}</dt><dd>{request.notes}</dd></div>}</dl>
+        <dl><div><dt>{t("Nome")}</dt><dd>{request.name}</dd></div><div><dt>{t("Serviço")}</dt><dd>{t(request.service)}</dd></div><div><dt>{t("Data pretendida")}</dt><dd>{formatDate(request.date, language)}</dd></div><div><dt>{t("Local")}</dt><dd>{request.location}</dd></div>{request.people && <div><dt>{t("Número de pessoas")}</dt><dd>{t(request.people)}</dd></div>}{request.notes && <div><dt>{t("Detalhes")}</dt><dd>{request.notes}</dd></div>}</dl>
         <p>{t("O WhatsApp abre com os dados preenchidos. Envie a mensagem para consultar disponibilidade.")}</p>
         <div className="booking-actions"><a className="button primary" href={`${whatsappUrl}?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer"><WhatsAppIcon />{t("Continuar no WhatsApp")}</a><button className="copy-request" type="button" onClick={copyRequest}>{copied ? t('Pedido copiado') : t('Copiar pedido')}</button></div>
         <p className="copy-status" role="status">{copyError ? t('Não foi possível copiar. Pode enviar o pedido pelo botão do WhatsApp.') : copied ? t('Pode colar o pedido numa conversa.') : ''}</p>

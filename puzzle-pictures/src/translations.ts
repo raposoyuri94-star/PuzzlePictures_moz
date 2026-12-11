@@ -31,7 +31,7 @@ export const english: Record<string, string> = {
   'As sessões são só em estúdio?': 'Are sessions only in the studio?',
   'Fazemos sessões em estúdio e no exterior. Indique a cidade e o local pretendido no pedido para combinarmos os detalhes.': 'We offer sessions in the studio and on location. Include your preferred city and location in the request so we can arrange the details.',
   'Como posso pedir um orçamento?': 'How can I request a quote?',
-  'Escolha o serviço e indique a data e o local. Nos detalhes, pode acrescentar o número de pessoas e as suas referências. A agência combina consigo o orçamento pelo WhatsApp.': 'Choose a service and enter the date and location. You can add the number of people and your references in the details. The agency will discuss a quote with you on WhatsApp.',
+  'Escolha o serviço e indique a data e o local. Pode indicar uma estimativa do número de pessoas e, nos detalhes, as suas referências. A agência combina consigo o orçamento pelo WhatsApp.': 'Choose a service and enter the date and location. You can add an estimate of the number of people and, in the details, your references. The agency will discuss a quote with you on WhatsApp.',
   'Fotografia.': 'Photography.', 'Moçambique.': 'Mozambique.', 'Voltar ao início': 'Back to top',
   'Por trás da câmara': 'Behind the camera', 'Conheça': 'Meet', 'o fotógrafo.': 'the photographer.',
   'Retrato de': 'Portrait of', 'O fotógrafo da Puzzle Pictures': 'The Puzzle Pictures photographer',
@@ -71,4 +71,9 @@ export const english: Record<string, string> = {
   'Retrato aproximado': 'Close-up portrait', 'Retrato aproximado, Retrato em estúdio': 'Close-up portrait, studio portrait',
   'Retrato aproximado de uma mulher de camisa às riscas sobre fundo azul': 'Close-up portrait of a woman in a striped shirt against a blue background',
   'Termos e condições': 'Terms and conditions', 'Ao marcar, aceita os': 'By booking, you accept the', 'termos e condições': 'terms and conditions',
+  'Todos os campos são obrigatórios, excepto o número de pessoas e os detalhes.': 'All fields are required except number of people and details.',
+  'Número de pessoas': 'Number of people', 'Opcional. Uma estimativa é suficiente.': 'Optional. An estimate is fine.', 'Ainda não sei': 'Not sure yet',
+  '1 pessoa': '1 person', '2 pessoas': '2 people', '3 a 5 pessoas': '3 to 5 people', '6 a 10 pessoas': '6 to 10 people', '11 a 30 pessoas': '11 to 30 people',
+  '31 a 50 pessoas': '31 to 50 people', '51 a 100 pessoas': '51 to 100 people', '101 a 200 pessoas': '101 to 200 people', 'Mais de 200 pessoas': 'More than 200 people',
+  'Referências, ideias ou outras informações': 'References, ideas or other information',
 };
