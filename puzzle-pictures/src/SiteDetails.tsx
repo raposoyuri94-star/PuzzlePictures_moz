@@ -23,6 +23,6 @@ export default function SiteDetails() {
 
 export function Footer() {
   const { t } = useLanguage();
-  return (<><footer><a className="footer-brand" href="#"><img src="favicon.svg" alt="" width="46" height="46" /><span>puzzle<br />pictures</span></a><p>{t("Fotografia.")}<br />{t("Moçambique.")}</p><a href="https://www.instagram.com/puzzlepictures_moz/" target="_blank" rel="noopener noreferrer">Instagram</a><span>© <span id="year">{new Date().getFullYear()}</span> Puzzle Pictures</span><a href={termsHash}>{t("Termos e condições")}</a><a className="back-top" href="#">{t("Voltar ao início")}</a><span className="site-credit">Made by <a href="https://nexzoagency.co" target="_blank" rel="noopener noreferrer">Nexzo Agency</a></span></footer><Terms /></>
+  return (<><footer><a className="footer-brand" href="#"><img src="favicon.svg" alt="" width="46" height="46" /><span>puzzle<br />pictures</span></a><p>{t("Fotografia.")}<br />{t("Moçambique.")}</p><a href="https://www.instagram.com/puzzlepictures_moz/" target="_blank" rel="noopener noreferrer">Instagram</a><span>© <span id="year">{new Date().getFullYear()}</span> Puzzle Pictures</span><a href={termsHash}>{t("Termos e condições")}</a><a className="back-top" href="#">{t("Voltar ao início")}</a><span className="site-credit">Made by <a href="https://www.nexzoagency.co" target="_blank" rel="noopener noreferrer">Nexzo Agency</a></span></footer><Terms /></>
   );
 }
