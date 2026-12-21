@@ -66,7 +66,7 @@ function Navbar() {
 
   return <header className="header" ref={headerRef}>
     <a className="brand" href="#inicio" aria-label={t("Puzzle Pictures, início")} onClick={() => setMenuOpen(false)}>
-      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 4h15v5a5 5 0 1 0 10 0V4h15v15h-5a5 5 0 1 0 0 10h5v15H29v-5a5 5 0 1 0-10 0v5H4V29h5a5 5 0 1 0 0-10H4Z" /></svg>
+      <img src="favicon.svg" alt="" width="46" height="46" />
       <span>puzzle<br />pictures</span>
     </a>
     <LanguageSwitch />
