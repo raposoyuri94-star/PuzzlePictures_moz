@@ -327,3 +327,4 @@ footer{border-top:1px solid var(--line)}
 /* Photographer portrait: round, matching the Instagram profile crop. Kept small because the source is low resolution. */
 .photographer-portrait.has-photo{max-width:320px;aspect-ratio:1;border-radius:50%;justify-self:center}
 @media(max-width:760px){.photographer-portrait.has-photo{max-width:240px;aspect-ratio:1;border-radius:50%;justify-self:start}}
+.header{--paper:var(--graphite);--ink:var(--silver);--accent:#EFF1F4;--muted:rgb(217 220 225 / 80%);--wash:rgb(217 220 225 / 8%);--line:rgb(217 220 225 / 20%);color-scheme:dark;color:var(--ink)}
